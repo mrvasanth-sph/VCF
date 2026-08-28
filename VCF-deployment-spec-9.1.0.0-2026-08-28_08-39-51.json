@@ -118,7 +118,7 @@
       },
       "vsanDedup": false,
       "failuresToTolerate": 1,
-      "datastoreName": "vSAN-Datastore-NC01"
+      "datastoreName": "VCF-vSAN-Datastore01"
     }
   },
   "nsxtSpec": {
