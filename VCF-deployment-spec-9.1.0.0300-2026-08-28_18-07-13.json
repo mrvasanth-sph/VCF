@@ -1,0 +1,268 @@
+{
+  "version": "9.1.0.0300",
+  "vcfInstanceName": "nc-vcf-01",
+  "sddcId": "NC-MGMT-DOMAIN",
+  "ceipEnabled": true,
+  "workflowType": "VCF",
+  "dnsSpec": {
+    "subdomain": "sphnet.com.sg",
+    "nameservers": [
+      "172.20.193.141"
+    ]
+  },
+  "ntpServers": [
+    "pc-timeserver1-prd.sphnet.com.sg"
+  ],
+  "hostSpecs": [
+    {
+      "hostname": "ncvcf-esxi01.sphnet.com.sg",
+      "sslThumbprint": "2F:16:C8:1E:FE:04:EF:49:FD:A2:AF:FC:F9:10:C6:E7:2C:2A:CD:E9:C5:CC:6B:21:64:D8:8F:91:3D:D5:72:60",
+      "credentials": {
+        "username": "root",
+        "password": "Adm1nP@ssw0rd1928"
+      }
+    },
+    {
+      "hostname": "ncvcf-esxi02.sphnet.com.sg",
+      "sslThumbprint": "EF:21:D5:6F:9E:EA:D4:3A:2D:AE:01:A2:1C:EB:16:9E:D4:EF:FD:D2:C5:FC:E4:CF:F6:C7:BA:C5:25:3F:7E:20",
+      "credentials": {
+        "username": "root",
+        "password": "Adm1nP@ssw0rd1928"
+      }
+    },
+    {
+      "hostname": "ncvcf-esxi03.sphnet.com.sg",
+      "sslThumbprint": "DD:C1:09:C9:18:CD:BA:D0:DD:F0:30:21:95:66:2A:AB:7A:8F:6E:4F:09:23:7D:17:6C:09:32:91:69:D1:ED:25",
+      "credentials": {
+        "username": "root",
+        "password": "Adm1nP@ssw0rd1928"
+      }
+    },
+    {
+      "hostname": "ncvcf-esxi04.sphnet.com.sg",
+      "sslThumbprint": "4E:F9:96:E2:6E:AF:77:5C:A9:70:CF:FC:DF:7C:1C:7A:E7:F3:95:40:79:9B:A3:C4:72:B2:4D:A7:46:2B:72:53",
+      "credentials": {
+        "username": "root",
+        "password": "Adm1nP@ssw0rd1928"
+      }
+    }
+  ],
+  "networkSpecs": [
+    {
+      "networkType": "MANAGEMENT",
+      "ipAddressVersion": "IPv4",
+      "subnet": "10.191.0.0/17",
+      "gateway": "10.191.1.254",
+      "vlanId": 823,
+      "activeUplinks": [
+        "uplink1",
+        "uplink2"
+      ],
+      "portGroupKey": "NC-VCF-MGMT-DOMAIN-cl01-vds01-pg-esx-mgmt",
+      "standbyUplinks": [],
+      "teamingPolicy": "loadbalance_loadbased"
+    },
+    {
+      "networkType": "VMOTION",
+      "ipAddressVersion": "IPv4",
+      "subnet": "192.168.195.0/24",
+      "gateway": "192.168.195.1",
+      "vlanId": 823,
+      "mtu": 9000,
+      "includeIpAddressRanges": [
+        {
+          "startIpAddress": "192.168.195.2",
+          "endIpAddress": "192.168.195.5"
+        }
+      ],
+      "activeUplinks": [
+        "uplink1",
+        "uplink2"
+      ],
+      "portGroupKey": "NC-VCF-MGMT-DOMAIN-cl01-vds01-pg-vmotion",
+      "standbyUplinks": [],
+      "teamingPolicy": "loadbalance_loadbased"
+    },
+    {
+      "networkType": "VSAN",
+      "ipAddressVersion": "IPv4",
+      "subnet": "192.168.196.0/24",
+      "gateway": "192.168.196.1",
+      "vlanId": 823,
+      "mtu": 9000,
+      "includeIpAddressRanges": [
+        {
+          "startIpAddress": "192.168.196.2",
+          "endIpAddress": "192.168.196.5"
+        }
+      ],
+      "activeUplinks": [
+        "uplink1",
+        "uplink2"
+      ],
+      "portGroupKey": "NC-VCF-MGMT-DOMAIN-cl01-vds01-pg-vsan",
+      "standbyUplinks": [],
+      "teamingPolicy": "loadbalance_loadbased"
+    }
+  ],
+  "vspClusterSpec": {
+    "ipv4Pool": {
+      "ipRange": {
+        "startIpAddress": "10.191.1.30",
+        "endIpAddress": "10.191.1.42"
+      }
+    },
+    "platformFqdn": "nc-vcf-runtime.sphnet.com.sg",
+    "instanceFqdn": "nc-vcf-instance.sphnet.com.sg",
+    "fleetFqdn": "nc-vcf-fleet.sphnet.com.sg",
+    "size": "small",
+    "name": "nc-mgmt-domain-vmsp-01",
+    "internalClusterCidrIpv4": "198.18.0.0/15"
+  },
+  "vcfAutomationSpec": {
+    "ipPool": [
+      "10.191.1.45",
+      "10.191.1.46",
+      "10.191.1.47",
+      "10.191.1.48",
+      "10.191.1.49",
+      "10.191.1.50"
+    ],
+    "hostname": "nc-vcf-auto-01.sphnet.com.sg",
+    "platformFqdn": "nc-vcf-auto-rt.sphnet.com.sg",
+    "nodePrefix": "nc-mgmt-domain-node-01",
+    "internalClusterCidr": "198.18.0.0/15",
+    "useExistingDeployment": false,
+    "size": "small"
+  },
+  "nsxtSpec": {
+    "transportVlanId": "823",
+    "ipAddressPoolSpec": {
+      "name": "NC-VCF-MGMT-DOMAIN-cl01-tep01",
+      "description": "NC-VCF-MGMT-DOMAIN-cl01-tep01 descr",
+      "subnets": [
+        {
+          "cidr": "192.168.197.0/24",
+          "gateway": "192.168.197.1",
+          "ipAddressPoolRanges": [
+            {
+              "start": "192.168.197.2",
+              "end": "192.168.197.9"
+            }
+          ]
+        }
+      ]
+    },
+    "nsxtManagerSize": "medium",
+    "vipFqdn": "nc-vcf-nsx.sphnet.com.sg",
+    "useExistingDeployment": false,
+    "nsxtManagers": [
+      {
+        "hostname": "nc-vcf-nsx-01.sphnet.com.sg"
+      }
+    ]
+  },
+  "vcfOperationsSpec": {
+    "applianceSize": "small",
+    "useExistingDeployment": false,
+    "nodes": [
+      {
+        "hostname": "nc-vcf-ops-01.sphnet.com.sg",
+        "type": "master"
+      }
+    ]
+  },
+  "vcfOperationsCollectorSpec": {
+    "applianceSize": "small",
+    "hostname": "nc-vcf-cp-01.sphnet.com.sg",
+    "useExistingDeployment": false
+  },
+  "licenseServerSpec": {
+    "hostname": "nc-vcf-lic-01.sphnet.com.sg"
+  },
+  "vidbSpec": {
+    "hostname": "nc-vcf-idb.sphnet.com.sg"
+  },
+  "saltSpec": {},
+  "saltRaasSpec": {},
+  "telemetryAcceptorSpec": {},
+  "fleetLcmSpec": {
+    "hostname": "nc-vcf-fleet.sphnet.com.sg"
+  },
+  "sddcLcmSpec": {
+    "hostname": "nc-vcf-instance.sphnet.com.sg"
+  },
+  "fleetDepotSpec": {},
+  "vcenterSpec": {
+    "vcenterHostname": "nc-vcf-vc-01.sphnet.com.sg",
+    "vmSize": "small",
+    "storageSize": "lstorage",
+    "ssoDomain": "vsphere.local",
+    "useExistingDeployment": false
+  },
+  "clusterSpec": {
+    "datacenterName": "NC-VCF-MGMT-DOMAIN-dc01",
+    "clusterName": "NC-VCF-MGMT-DOMAIN-cl01"
+  },
+  "datastoreSpec": {
+    "vsanSpec": {
+      "vsanDedup": false,
+      "failuresToTolerate": 1,
+      "esaConfig": {
+        "enabled": true
+      },
+      "datastoreName": "NC-VCF-MGMT-DOMAIN-cl01-ds-vsan01",
+      "encryptionConfig": {
+        "dataInTransitConfig": {
+          "enable": false
+        }
+      }
+    }
+  },
+  "dvsSpecs": [
+    {
+      "dvsName": "NC-VCF-MGMT-DOMAIN-cl01-vds01",
+      "networks": [
+        "MANAGEMENT",
+        "VMOTION",
+        "VSAN"
+      ],
+      "mtu": 9000,
+      "nsxtSwitchConfig": {
+        "transportZones": [
+          {
+            "name": "overlay-tz-mgmt-nsxt",
+            "transportType": "OVERLAY"
+          }
+        ]
+      },
+      "vmnicsToUplinks": [
+        {
+          "id": "vmnic0",
+          "uplink": "uplink1"
+        },
+        {
+          "id": "vmnic1",
+          "uplink": "uplink2"
+        }
+      ],
+      "nsxTeamings": [
+        {
+          "policy": "LOADBALANCE_SRCID",
+          "activeUplinks": [
+            "uplink1",
+            "uplink2"
+          ],
+          "standByUplinks": null
+        }
+      ],
+      "lagSpecs": null
+    }
+  ],
+  "sddcManagerSpec": {
+    "hostname": "NC-VCF-SDDC-01.sphnet.com.sg",
+    "sslThumbprint": "39:28:98:28:CB:AF:F9:E9:DA:AB:40:63:EE:DC:5D:64:30:D8:84:76:AB:B5:48:A4:14:2F:3C:43:14:EA:47:0C",
+    "localUserPassword": "Adm1nP@ssw0rd1928",
+    "useExistingDeployment": true
+  }
+}
